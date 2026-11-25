@@ -1,0 +1,13 @@
+{
+  "name": "mentira-do-acamp",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Jogo de blefe multiplayer",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
