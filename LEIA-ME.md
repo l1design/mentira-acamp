@@ -1,10 +1,14 @@
-# MENTIRA! — Acamp Edition · V4.3
+# MENTIRA! — Acamp Edition · V4.3.1
 
 ## Testar localmente
 Node.js 20 ou superior. Na pasta `jogo`, execute `npm start`. Abra http://localhost:3000. Não há dependências externas do servidor. Para testes automatizados, `npm test`.
 
 ## Atualizar o jogo já publicado
 Extraia o ZIP. No repositório GitHub já conectado ao Render, envie **o conteúdo de `jogo`** (não a pasta `jogo` nem o ZIP), preservando `public/` e `public/assets/`. Substitua os arquivos existentes. Faça commit. O Auto-Deploy do Render publicará a versão. A atualização reinicia o servidor e encerra as salas em memória; evite atualizar durante partidas.
+
+## V4.3.1
+
+- No desktop, Chat e Reações ficam no cabeçalho da sala. No celular, continuam fixos no canto inferior. Atualização da versão dos arquivos de interface para evitar cache antigo.
 
 ## V4.3
 

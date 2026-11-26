@@ -132,3 +132,18 @@ body{font-family:Sora,system-ui,sans-serif;background:#08030e url('/assets/fundo
 @keyframes sticker-hit{0%{opacity:0;transform:scale(1.65) rotate(-12deg)}12%{opacity:1;transform:scale(.9) rotate(6deg)}23%{transform:scale(1.07) rotate(-4deg)}36%,78%{transform:scale(1);opacity:1}100%{opacity:0;transform:translateY(-20px) scale(.86)}}
 @media(max-width:650px){.social-dock{right:8px;bottom:max(8px,env(safe-area-inset-bottom));max-width:calc(100vw - 16px)}.social-panel{width:min(355px,calc(100vw - 16px))}.social-buttons button{font-size:12px;padding:7px 10px;min-height:37px}.shell:has(#game:not([hidden])){padding-bottom:72px}.roomline .compact{padding:6px 9px;font-size:12px}.floating-reaction{width:86px;height:86px}}
 @media(prefers-reduced-motion:reduce){.floating-reaction{animation:sticker-fade 2.6s both!important}.reaction-choice{transition:none}}@keyframes sticker-fade{0%,100%{opacity:0}10%,85%{opacity:1}}
+
+/* V4.3.1 — social controls in the room header on desktop, fixed on mobile. */
+.roomline .social-buttons{display:flex;align-items:center;gap:8px;flex-shrink:0;margin:0;order:0}
+.roomline .social-buttons button{min-height:38px;padding:8px 13px;font-size:13px;box-shadow:none}
+.social-dock{right:14px;bottom:64px;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:70;max-width:calc(100vw - 28px)}
+@media(min-width:651px){
+ .roomline .social-buttons{position:static;visibility:visible;opacity:1}
+ .social-dock{top:116px;bottom:auto;right:24px;right:max(24px,env(safe-area-inset-right,0px));}
+ .social-panel{max-height:min(68vh,530px);max-height:min(68dvh,530px)}
+}
+@media(max-width:650px){
+ .roomline .social-buttons{position:fixed;right:8px;bottom:8px;right:max(8px,env(safe-area-inset-right,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:71}
+ .roomline .social-buttons button{font-size:12px;padding:7px 10px;min-height:37px;box-shadow:0 4px 18px #0009}
+ .social-dock{right:8px;bottom:56px;right:max(8px,env(safe-area-inset-right,0px));bottom:calc(56px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 16px)}
+}
