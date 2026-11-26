@@ -147,3 +147,12 @@ body{font-family:Sora,system-ui,sans-serif;background:#08030e url('/assets/fundo
  .roomline .social-buttons button{font-size:12px;padding:7px 10px;min-height:37px;box-shadow:0 4px 18px #0009}
  .social-dock{right:8px;bottom:56px;right:max(8px,env(safe-area-inset-right,0px));bottom:calc(56px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 16px)}
 }
+
+/* V4.3.2 — independent fixed panels, native top layer with CSS fallback. */
+#socialDock{position:static;display:contents;pointer-events:none}
+#socialDock .social-panel{position:fixed;inset:auto;margin:0;z-index:2000;pointer-events:auto;max-width:calc(100vw - 16px);max-height:min(68vh,530px);overflow:auto;box-sizing:border-box}
+#socialDock .social-panel:not([hidden]){display:grid;visibility:visible;opacity:1}
+#socialDock .social-panel[hidden]{display:none!important}
+#socialDock .social-panel::backdrop{background:transparent;pointer-events:none}
+.roomline .social-buttons{pointer-events:auto;isolation:isolate;z-index:80}
+@media(max-width:650px){#socialDock .social-panel{max-height:min(68vh,530px);max-height:min(68dvh,530px)}}
