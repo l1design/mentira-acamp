@@ -1,10 +1,19 @@
-# MENTIRA! — Acamp Edition · V4.2
+# MENTIRA! — Acamp Edition · V4.3
 
 ## Testar localmente
 Node.js 20 ou superior. Na pasta `jogo`, execute `npm start`. Abra http://localhost:3000. Não há dependências externas do servidor. Para testes automatizados, `npm test`.
 
 ## Atualizar o jogo já publicado
 Extraia o ZIP. No repositório GitHub já conectado ao Render, envie **o conteúdo de `jogo`** (não a pasta `jogo` nem o ZIP), preservando `public/` e `public/assets/`. Substitua os arquivos existentes. Faça commit. O Auto-Deploy do Render publicará a versão. A atualização reinicia o servidor e encerra as salas em memória; evite atualizar durante partidas.
+
+## V4.3
+
+- Sair remove o jogador da sala, inclusive durante partidas. Fechar/atualizar a aba tenta enviar uma saída imediatamente; caso a conexão seja interrompida sem aviso, a vaga é removida 8 segundos depois que o servidor detecta a desconexão (30 segundos de tolerância para uma entrada ainda sem conexão SSE).
+- Se o anfitrião sair sem fechar a sala, o próximo humano assume. Se não restar humano, a sala é encerrada. O botão **Fechar sala**, exclusivo do anfitrião, exige confirmação e encerra partida, ranking e chat para todos.
+- Durante uma saída, as cartas da mão de quem saiu são descartadas sem revelar; se sair o iniciador ou o autor da jogada contestável, uma nova rodada pode começar, descartando o monte. Se sair o jogador da vez, o turno avança. Com menos de dois participantes, a partida volta ao lobby. Não há vitória automática por abandono.
+- Chat recolhível, disponível no lobby, partida e resultados, com indicador de mensagens não lidas. Até 60 mensagens por sala, 240 caracteres por mensagem, intervalo de 700 ms entre envios. Texto exibido sem interpretar HTML.
+- Oito stickers ilustrados aprovados: Mentira, Duvido, KKKKK, Boa, Tô de olho, Tomou, Meu Deus e Confiei. Reações animadas por 2,6 segundos junto ao avatar de quem enviou, com intervalo de 3 segundos entre envios. Sem revelar cartas ou afetar turnos.
+- Testes V4.3: chat e isolamento de salas, limites e validação, reações, saída durante turno, conservação das cartas, transferência de host após desconexão SSE, permissão de fechar sala, evento de encerramento para convidados. Layout renderizado com dados simulados em Chromium (desktop 1366 × 768 e mobile 390 × 844); navegação direta no servidor bloqueada pelo ambiente. Teste multiplayer pelo navegador real ainda recomendado.
 
 ## V4.2
 
