@@ -45,3 +45,13 @@ Extraia o ZIP. No repositório GitHub já conectado ao Render, envie **o conteú
 
 ## Validação
 Testes automatizados do servidor: distribuição/privacidade, SSE, acusações, vitória, ranking, bots, descarte temporizado e jogada automática. Na V4.2, os testes incluem passar a vez, preservação da última jogada, rotação do iniciador e descarte temporizado. Interface verificada com estado simulado no Chromium em 1366 × 768 (3 e 10 jogadores) e 390 × 844 (10 jogadores), com seleção de valor e disponibilidade dos botões. O acesso direto do navegador ao servidor local permanece bloqueado; confirmar integração visual e áudio em uma partida real.
+
+## V4.4 — ranking, regras e voz experimental
+
+- Ranking acumulado por sala, preservado ao retornar ao lobby; o histórico de participantes que saíram também permanece. Um novo ingresso cria nova identidade (mesmo nome não autentica a identidade anterior). A sala e o ranking continuam em memória: reinício do Render encerra a sessão.
+- Na revanche e no lobby com ranking, cada participante ativo mostra Pronto/Aguardando. Ex-participantes não contam para iniciar.
+- Conquistas por partida, empate compartilhado, e estatísticas acumuladas de vitórias, blefes bem-sucedidos, acertos e erros. Blefe bem-sucedido é aquele que deixou de poder ser contestado sem ser desmascarado. Destaques sem vencedor elegível são omitidos.
+- Host: botão Regras no lobby/revanche; escolha primeira jogada, tempo normal, janela final, 1/2 baralhos (máximo 4 cartas por jogada), passar a vez, chat, reações e voz. Padrões anteriores preservados. O botão de compartilhar resultado gera PNG; no desktop pode baixar para envio manual.
+- Chat/reações: nomes de elementos da interface alterados para reduzir falsos positivos de bloqueadores. Não há garantia de compatibilidade com toda lista de filtros; se necessário, autorize o site no uBlock.
+- Voz: clique em Voz > Entrar no canal; ouvir primeiro, microfone desligado. Ative o microfone explicitamente e autorize o navegador. Controles de volume, silêncio global das vozes e por jogador. Sem vídeo e sem gravação. Conexão WebRTC direta via STUN público (Google/Cloudflare), sinalização privada pelo servidor; sem TURN, algumas redes não conectam. Requer HTTPS ou localhost. Voz experimental: teste dois jogadores antes de salas grandes; pode falhar em redes restritivas e em certos navegadores móveis. Não há serviço de retransmissão contratado. A conexão P2P pode expor informações de rede aos outros pares do canal.
+- Teste: `npm test`; executar: `npm start`. Atualizar todos os arquivos do diretório jogo no repositório existente. Render publica via Auto-Deploy; evite publicar durante partidas.
