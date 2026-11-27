@@ -1,6 +1,6 @@
 {
   "name": "mentira-do-acamp",
-  "version": "4.4.0",
+  "version": "4.4.1",
   "private": true,
   "description": "Jogo de blefe multiplayer",
   "scripts": {
