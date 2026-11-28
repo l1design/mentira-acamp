@@ -1,4 +1,4 @@
-# MENTIRA! — Acamp Edition · V4.3.2
+# MENTIRA! — Acamp Edition · V4.4.2
 
 ## Testar localmente
 Node.js 20 ou superior. Na pasta `jogo`, execute `npm start`. Abra http://localhost:3000. Não há dependências externas do servidor. Para testes automatizados, `npm test`.
@@ -16,7 +16,7 @@ Extraia o ZIP. No repositório GitHub já conectado ao Render, envie **o conteú
 
 ## V4.3
 
-- Sair remove o jogador da sala, inclusive durante partidas. Fechar/atualizar a aba tenta enviar uma saída imediatamente; caso a conexão seja interrompida sem aviso, a vaga é removida 8 segundos depois que o servidor detecta a desconexão (30 segundos de tolerância para uma entrada ainda sem conexão SSE).
+- Sair remove o jogador da sala, inclusive durante partidas. Desde a V4.4.2, atualizar/minimizar a aba não envia uma saída. A vaga fica reservada por até 3 minutos no lobby/resultados, ou 1 minuto durante a partida, a partir da detecção de desconexão pelo servidor.
 - Se o anfitrião sair sem fechar a sala, o próximo humano assume. Se não restar humano, a sala é encerrada. O botão **Fechar sala**, exclusivo do anfitrião, exige confirmação e encerra partida, ranking e chat para todos.
 - Durante uma saída, as cartas da mão de quem saiu são descartadas sem revelar; se sair o iniciador ou o autor da jogada contestável, uma nova rodada pode começar, descartando o monte. Se sair o jogador da vez, o turno avança. Com menos de dois participantes, a partida volta ao lobby. Não há vitória automática por abandono.
 - Chat recolhível, disponível no lobby, partida e resultados, com indicador de mensagens não lidas. Até 60 mensagens por sala, 240 caracteres por mensagem, intervalo de 700 ms entre envios. Texto exibido sem interpretar HTML.
@@ -46,20 +46,12 @@ Extraia o ZIP. No repositório GitHub já conectado ao Render, envie **o conteú
 ## Validação
 Testes automatizados do servidor: distribuição/privacidade, SSE, acusações, vitória, ranking, bots, descarte temporizado e jogada automática. Na V4.2, os testes incluem passar a vez, preservação da última jogada, rotação do iniciador e descarte temporizado. Interface verificada com estado simulado no Chromium em 1366 × 768 (3 e 10 jogadores) e 390 × 844 (10 jogadores), com seleção de valor e disponibilidade dos botões. O acesso direto do navegador ao servidor local permanece bloqueado; confirmar integração visual e áudio em uma partida real.
 
-## V4.4 — ranking, regras e voz experimental
+## V4.4.2 — fluidez e acesso à mesa
 
-- Ranking acumulado por sala, preservado ao retornar ao lobby; o histórico de participantes que saíram também permanece. Um novo ingresso cria nova identidade (mesmo nome não autentica a identidade anterior). A sala e o ranking continuam em memória: reinício do Render encerra a sessão.
-- Na revanche e no lobby com ranking, cada participante ativo mostra Pronto/Aguardando. Ex-participantes não contam para iniciar.
-- Conquistas por partida, empate compartilhado, e estatísticas acumuladas de vitórias, blefes bem-sucedidos, acertos e erros. Blefe bem-sucedido é aquele que deixou de poder ser contestado sem ser desmascarado. Destaques sem vencedor elegível são omitidos.
-- Host: botão Regras no lobby/revanche; escolha primeira jogada, tempo normal, janela final, 1/2 baralhos (máximo 4 cartas por jogada), passar a vez, chat, reações e voz. Padrões anteriores preservados. O botão de compartilhar resultado gera PNG; no desktop pode baixar para envio manual.
-- Chat/reações: nomes de elementos da interface alterados para reduzir falsos positivos de bloqueadores. Não há garantia de compatibilidade com toda lista de filtros; se necessário, autorize o site no uBlock.
-- Voz: clique em Voz > Entrar no canal; ouvir primeiro, microfone desligado. Ative o microfone explicitamente e autorize o navegador. Controles de volume, silêncio global das vozes e por jogador. Sem vídeo e sem gravação. Conexão WebRTC direta via STUN público (Google/Cloudflare), sinalização privada pelo servidor; sem TURN, algumas redes não conectam. Requer HTTPS ou localhost. Voz experimental: teste dois jogadores antes de salas grandes; pode falhar em redes restritivas e em certos navegadores móveis. Não há serviço de retransmissão contratado. A conexão P2P pode expor informações de rede aos outros pares do canal.
-- Teste: `npm test`; executar: `npm start`. Atualizar todos os arquivos do diretório jogo no repositório existente. Render publica via Auto-Deploy; evite publicar durante partidas.
-
-## V4.4.1 — tentativa de correção de voz no iPhone
-
-- Faixa de envio WebRTC estável desde a entrada no canal, associada a um MediaStream. Começa em silêncio, sem pedir acesso ao microfone; o microfone só é capturado ao clicar em Ativar microfone. Desativar interrompe a captura real, sem remover a faixa negociada.
-- Botão Ativar áudio das vozes: retoma o AudioContext e tenta reproduzir as faixas remotas. Modo alternativo Web Audio disponível caso o modo padrão falhe. A saída alternativa também respeita o volume e o silenciamento.
-- Teste de saída (bip) é exclusivamente local, não enviado à sala. Medidor de microfone e estado de conexão por jogador. Contadores de pacotes RTP, quando disponíveis, mostram tráfego inclusive silêncio; não garantem que a voz é audível.
-- Se o problema persistir: teste PC e iPhone com microfone ativo e Voz > Ativar áudio das vozes; confira os contadores de pacotes enviados/recebidos e teste o modo alternativo no iPhone. Envie prints dos dois painéis. Use fones para evitar realimentação.
-- Validação desta versão: suíte do servidor passou; sintaxe JS verificada; controles Ativar áudio, Testar saída e modo alternativo exercitados no Chromium com estado simulado. Teste de transmissão real não concluído no ambiente; ainda não validado em iOS. Sem novos serviços, TURN ou custos contratados.
+- Chat de voz experimental e toda a sinalização WebRTC removidos. Música, efeitos, chat de texto e stickers preservados.
+- Cards de conquistas retirados da tela de vitória e da imagem compartilhável. Ranking acumulado permanece ao voltar ao lobby, adicionar jogadores ou iniciar revanche. Uma nova entrada após sair/expirar cria nova identidade; o histórico da anterior permanece. Reconexão dentro do prazo mantém identidade, avatar, cartas e estatísticas. Reinício do servidor encerra salas e ranking (armazenamento em memória).
+- Em telas baixas na horizontal, mesa à esquerda e mão/ações à direita. A mão pode rolar internamente. Modo vertical preservado. Animações de acusação e revelação ficam dentro da mesa, sem modal de bloqueio; chat, reações e áudio pessoal continuam disponíveis. Regras da sala só podem mudar no lobby/resultados.
+- **Gerenciar jogadores**: anfitrião pode expulsar jogadores (e espectadores) mediante confirmação, inclusive com partida em andamento. Cartas descartadas em segredo, turnos reorganizados. Se houver menos de dois jogadores, a partida retorna ao lobby.
+- Entrada no meio de partida ou sala cheia: modo espectador, sem cartas privadas ou ações de jogo, com chat, reações e ranking. Limite adotado: 10 jogadores ativos e 10 espectadores por sala. A fila de espectadores é promovida automaticamente em ordem de chegada quando a partida termina ou o anfitrião volta ao lobby, se houver vaga. Escolha avatar e confirme Pronto. Se não houver vaga, continue assistindo. A expulsão não constitui banimento permanente do código.
+- Ausências: não há saída imediata ao minimizar ou recarregar. O prazo começa quando o servidor detecta que a conexão caiu; 180 segundos no lobby/resultados/espectador e 60 segundos durante jogo. A partida e as jogadas automáticas continuam. O botão Sair e expulsões são imediatos. O navegador/OS pode suspender a conexão antes que o servidor perceba.
+- Validação: `npm test` passou incluindo regras anteriores, ranking após lobby, privacidade do espectador, promoção, expulsão, reconexão com mesma mão e duração dos temporizadores (verificada por inspeção e disparo controlado, sem esperar 3 minutos). Sintaxe JS verificada. A navegação direta Chromium → servidor local foi bloqueada por política do ambiente; teste no celular real recomendado. Em Chromium com estado simulado, layout e controles verificados em 1366 × 768, 844 × 390 e 390 × 844: duas colunas na horizontal, chat/reações/áudio durante animação, menu de expulsão e modo espectador.
